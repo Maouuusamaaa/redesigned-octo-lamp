@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sistem Ujian TWK Paskibraka 2025</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="security-overlay" class="overlay">
+        <div class="modal">
+            <h1 style="color:var(--wrong)">⚠️ PELANGGARAN TERDETEKSI</h1>
+            <p>Sistem mendeteksi Anda meninggalkan halaman ujian. Pelanggaran ini telah dicatat oleh panitia!</p>
+            <button onclick="Security.closeWarning()" class="btn-warn">SAYA MENGERTI</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="login-page" class="page">
+            <div class="header">
+                <div class="logo-placeholder">TWK</div>
+                <h2>SELEKSI PASKIBRAKA</h2>
+                <p>Tingkat SMK - Tahun 2025</p>
+            </div>
+            <div class="form-group">
+                <label>Nama Lengkap Peserta:</label>
+                <input type="text" id="userName" placeholder="Contoh: Faiq ..." autocomplete="off">
+            </div>
+            <button onclick="App.start()" class="btn-primary">MULAI UJIAN</button>
+            <p class="footer-note">*Bank soal berisi 150 soal. Anda akan mengerjakan 60 soal acak.</p>
+        </div>
+
+        <div id="quiz-page" class="page" style="display:none;">
+            <div class="stats-bar">
+                <div class="badge">Soal: <span id="q-number">1</span>/60</div>
+                <div class="badge-warn">Pelanggaran: <span id="v-count">0</span></div>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <p id="q-text" class="question-text"></p>
+                <div id="options-area"></div>
+            </div>
+            <button onclick="App.next()" class="btn-next">SIMPAN & LANJUTKAN</button>
+        </div>
+
+        <div id="result-page" class="page" style="display:none;">
+            <div class="header">
+                <h2>HASIL SELEKSI</h2>
+                <p id="final-user-name"></p>
+            </div>
+            <div class="score-circle">
+                <span id="res-score">0</span>
+            </div>
+            <div id="review-section" style="margin-top: 30px; text-align: left;">
+                  <h3 style="text-align: center;">Riwayat Jawaban & Penjelasan</h3>
+              <div id="review-container" class="review-table-wrapper">
+              </div>
+            </div>
+            <div id="violation-report" class="violation-box" style="display:none;">
+                <strong>Catatan Pelanggaran:</strong>
+                <ul id="v-list"></ul>
+            </div>
+            <button onclick="location.reload()" class="btn-retry">KEMBALI KE BERANDA</button>
+        </div>
+    </div>
+
+    <script src="soal.js"></script>
+    <script src="security.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
